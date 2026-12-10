@@ -32,8 +32,8 @@ function tampilBarang() {
   tbody.innerHTML = "";
   daftar.forEach(function (b) {
     const tr = document.createElement("tr");
-    tr.innerHTML = "<td>" + b.kode + "</td><td>" + b.nama + "</td><td>" + b.stok + "</td>";
-    tbody.appendChild(tr);
+    tr.innerHTML = "<td>" + b.kode + "</td><td>" + b.nama + "</td><td>" + b.stok + "</td>" +
+    '<td><button onclick="hapusBarang(' + b.id + ')">Hapus</button></td>';
   });
 
   document.querySelectorAll(".pilih-barang").forEach(function (sel) {
@@ -54,6 +54,13 @@ function tampilBarang() {
       "</td><td>" + r.tipe + "</td><td>" + r.jumlah + "</td>";
     tbodyRiwayat.appendChild(tr);
   });
+}
+
+function hapusBarang(id) {
+  if (!confirm("Hapus barang ini?")) return;
+  const daftar = ambilBarang().filter(function (b) { return b.id !== id; });
+  simpanBarang(daftar);
+  tampilBarang();
 }
 
 function tambahBarang(e) {
@@ -83,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <button type="submit">Tambah</button>
     </form>
     <table>
-      <thead><tr><th>Kode</th><th>Nama</th><th>Stok</th></tr></thead>
+      <thead><tr><th>Kode</th><th>Nama</th><th>Stok</th><th>Aksi</th></tr></thead>
       <tbody id="isi-tabel-barang"></tbody>
     </table>`;
 
