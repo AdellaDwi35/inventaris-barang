@@ -1,3 +1,3 @@
 function hitungStok(stokAwal, jumlah, tipe) {
-  return stokAwal;
+  return stokAwal + jumlah;
 }
