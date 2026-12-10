@@ -2,30 +2,20 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inventaris Barang</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header><h1>Sistem Informasi Inventaris Barang</h1></header>
-  <main>
-    <section><h2>Data Barang</h2><div id="area-barang"></div></section>
-    <section><h2>Barang Masuk</h2><div id="area-masuk"></div></section>
-    <section><h2>Barang Keluar</h2><div id="area-keluar"></div></section>
-    <section>
-      <h2>Riwayat Transaksi</h2>
-      <table>
-        <thead><tr><th>Waktu</th><th>Tipe</th><th>Barang</th><th>Jumlah</th><th>Stok Setelah</th></tr></thead>
-        <tbody id="tbody-riwayat"></tbody>
-      </table>
-    </section>
-  </main>
+  <h1>Sistem Informasi Inventaris Barang</h1>
 
-  <script src="js/storage.js"></script>
+  <section id="bagian-barang"></section>
+  <section id="bagian-masuk"></section>
+  <section id="bagian-keluar"></section>
+  <section id="bagian-riwayat"></section>
+
   <script src="js/stok.js"></script>
   <script src="js/barang.js"></script>
   <script src="js/stok-masuk.js"></script>
   <script src="js/stok-keluar.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>
