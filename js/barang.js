@@ -1,5 +1,5 @@
-const KEY_BARANG = "inventaris_barang";
-const KEY_RIWAYAT = "inventaris_riwayat";
+const KEY_BARANG = CONFIG.storageKey + "_barang";
+const KEY_RIWAYAT = CONFIG.storageKey + "_riwayat";
 
 function ambilBarang() {
   return JSON.parse(localStorage.getItem(KEY_BARANG)) || [];
@@ -28,20 +28,17 @@ function catatRiwayat(barang, tipe, jumlah) {
 function tampilBarang() {
   const daftar = ambilBarang();
 
+  if (CONFIG.debug) {
+    console.log("[DEBUG][" + CONFIG.env + "] jumlah barang:", daftar.length);
+  }
+
   const tbody = document.getElementById("isi-tabel-barang");
   tbody.innerHTML = "";
   daftar.forEach(function (b) {
     const tr = document.createElement("tr");
     tr.innerHTML = "<td>" + b.kode + "</td><td>" + b.nama + "</td><td>" + b.stok + "</td>" +
-    '<td><button onclick="hapusBarang(' + b.id + ')">Hapus</button></td>';
-      const tbody = document.getElementById("isi-tabel-barang");
-  tbody.innerHTML = "";
-  daftar.forEach(function (b) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = "<td>" + b.kode + "</td><td>" + b.nama + "</td><td>" + b.stok + "</td>" +
-    '<td><button onclick="hapusBarang(' + b.id + ')">Hapus</button></td>';
+      '<td><button onclick="hapusBarang(' + b.id + ')">Hapus</button></td>';
     tbody.appendChild(tr);
-  });
   });
 
   document.querySelectorAll(".pilih-barang").forEach(function (sel) {
@@ -89,6 +86,8 @@ function tambahBarang(e) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  document.title = "Inventaris Barang (" + CONFIG.env + ")";
+
   document.getElementById("bagian-barang").innerHTML = `
     <h2>Data Barang</h2>
     <form id="form-barang">
