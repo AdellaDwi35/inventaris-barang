@@ -1,4 +1,7 @@
 function hitungStok(stokAwal, jumlah, tipe) {
+    if (jumlah <= 0) {
+    return stokAwal;
+  }
   if (tipe === "masuk") {
     return stokAwal + jumlah;
   }
