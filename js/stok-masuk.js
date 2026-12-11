@@ -10,7 +10,12 @@ function prosesMasuk(e) {
     return;
   }
 
-  barang.stok = hitungStok(barang.stok, jumlah, "masuk");
+    const stokBaru = hitungStok(barang.stok, jumlah, "masuk");
+  if (stokBaru === barang.stok) {
+    alert("Jumlah harus lebih dari 0");
+    return;
+  }
+  barang.stok = stokBaru;
   simpanBarang(daftar);
   catatRiwayat(barang, "masuk", jumlah);
   e.target.reset();
