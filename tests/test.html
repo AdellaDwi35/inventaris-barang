@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
-<head><meta charset="UTF-8"><title>Pengujian hitungStok</title></head>
+<head>
+  <meta charset="UTF-8">
+  <title>Pengujian hitungStok</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 0 10px; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
 <body>
   <h1>Hasil Pengujian hitungStok</h1>
+  <p id="info"></p>
   <ul id="hasil"></ul>
 
   <script src="../config/config.testing.js"></script>
   <script src="../js/stok.js"></script>
   <script>
+    document.getElementById("info").textContent = "Lingkungan: " + CONFIG.env;
+
     function uji(nama, aktual, harapan) {
       const li = document.createElement("li");
       const lulus = aktual === harapan;
