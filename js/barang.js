@@ -34,6 +34,14 @@ function tampilBarang() {
     const tr = document.createElement("tr");
     tr.innerHTML = "<td>" + b.kode + "</td><td>" + b.nama + "</td><td>" + b.stok + "</td>" +
     '<td><button onclick="hapusBarang(' + b.id + ')">Hapus</button></td>';
+      const tbody = document.getElementById("isi-tabel-barang");
+  tbody.innerHTML = "";
+  daftar.forEach(function (b) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + b.kode + "</td><td>" + b.nama + "</td><td>" + b.stok + "</td>" +
+    '<td><button onclick="hapusBarang(' + b.id + ')">Hapus</button></td>';
+    tbody.appendChild(tr);
+  });
   });
 
   document.querySelectorAll(".pilih-barang").forEach(function (sel) {
